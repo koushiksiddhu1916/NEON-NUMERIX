@@ -1,73 +1,117 @@
-# Neon Numerix
+# 🚀 Neon Numerix - Cyberpunk Math Arena
 
-A cyberpunk multiplayer math arena built with:
+[![GitHub Repo](https://img.shields.io/badge/GitHub-Repo-blue?logo=github)](https://github.com/koushiksiddhu1916/NEON-NUMERIX)
+[![Local Dev](https://img.shields.io/badge/Local-5173-green)](http://localhost:5173/)
+[![API Server](https://img.shields.io/badge/API-5000-orange)](http://localhost:5000/)
 
-- `React + Vite`
-- `Express + Socket.IO`
-- `MongoDB + Mongoose`
+## 🎮 Quick Start & Demo Links
 
-## Features
+**Local Development (Current):**
+- Frontend: http://localhost:5173/
+- Backend API: http://localhost:5000/
+- MongoDB: mongodb://127.0.0.1:27017/neon_numerix
 
-- real signup/login with MongoDB
-- saved player stats
-- realtime room sync
-- shareable invite links
-- live room chat
-- avatar selection
-- quick matchmaking
-- bot opponents
+**Demo Login:** `demo@arena.dev` / `123456`
 
-## Local run
+**GitHub Repo:** https://github.com/koushiksiddhu1916/NEON-NUMERIX/tree/blackboxai-publish
+
+## ✨ Features
+- 🔐 Real user auth with MongoDB
+- 📊 Persistent player stats & leaderboards  
+- ⚡ Realtime multiplayer via Socket.IO
+- 🔗 Shareable room invite links
+- 💬 Live room chat
+- 👤 Custom avatars (⚡, 🔥, 💀, etc.)
+- 🎯 Quick matchmaking & bot opponents
+- 🎨 Cyberpunk neon UI/animations
+
+## 🛠️ Tech Stack
+```
+Frontend: React 19 + Vite 8 + cyberpunk.css
+Backend: Express 5 + Socket.IO 4 + Mongoose
+Database: MongoDB
+Deployment: Render/Railway ready
+```
+
+## 🚀 Local Development
 
 ```bash
+# Install
 npm install
-npm run server
-npm run dev:host -- --port 5175
+
+# Full stack dev (recommended)
+npm run dev:full
+```
+**Pins:**
+```
+Frontend: http://localhost:5173/ (dynamic port if busy)
+Backend: http://localhost:5000/
+MongoDB: localhost:27017 (neon_numerix DB auto-created)
 ```
 
-Open:
-
-```text
-http://localhost:5175/
+**Or separate:**
+```bash
+npm run server      # Backend :5000
+npm run dev         # Frontend :5173 (proxies /api & /socket.io)
 ```
 
-## Environment
-
-Create `.env`:
+## 🔧 Environment Variables (.env)
 
 ```env
+# Server
 PORT=5000
 MONGODB_URI=mongodb://127.0.0.1:27017/neon_numerix
+
+# Client (auto via Vite proxy)
 VITE_API_URL=/api
 ```
 
-## Deploy on Render
+## ☁️ Deployment Links & Configs
 
-This repo already includes `render.yaml`.
+### Render (render.yaml included)
+1. [Render.com](https://render.com) → New Web Service → Connect GitHub repo
+2. Env: `MONGODB_URI` (e.g. MongoDB Atlas)
+3. Auto deploys on push!
 
-1. Push the project to GitHub.
-2. Create a new **Web Service** on Render.
-3. Connect the repo.
-4. Set `MONGODB_URI` in Render environment variables.
-5. Deploy.
-
-Render will use:
-
-- build command: `npm install && npm run build`
-- start command: `npm run server`
-
-## Deploy on Railway
-
-This repo already includes `railway.json`.
-
-1. Push the project to GitHub.
-2. Create a new Railway project from the repo.
-3. Add `MONGODB_URI`.
-4. Deploy.
-
-## Demo account
-
-```text
-demo@arena.dev
-123456
+**Render Pins:**
 ```
+Build: npm install && npm run build
+Start: npm run server
+```
+
+### Railway (railway.json included)  
+1. [Railway.app](https://railway.app) → New Project → Deploy from GitHub
+2. Add `MONGODB_URI` variable
+3. Instant deploy!
+
+### MongoDB Setup
+- [MongoDB Atlas Free Tier](https://www.mongodb.com/atlas)
+- Local: [MongoDB Community](https://www.mongodb.com/try/download/community)
+
+## 📁 Project Structure
+```
+├── server/          # Express + Socket.IO backend
+├── src/             # React frontend
+├── public/          # Static assets
+├── render.yaml      # Render deployment
+├── railway.json     # Railway deployment
+└── package.json     # npm scripts ready
+```
+
+## 🐛 Troubleshooting
+
+**EADDRINUSE :::5000**
+```bash
+netstat -ano | findstr :5000
+taskkill /PID [PID] /F
+```
+
+**Ports busy?** Vite auto-tries next port (5174, etc.)
+
+## 🎉 Play Now!
+1. Open [localhost:5173](http://localhost:5173/)
+2. Login demo or signup
+3. Create/join room → Math arena awaits! ⚡🔥
+
+**Happy hacking in the neon grid!** 🌃💻
+
